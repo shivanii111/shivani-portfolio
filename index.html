@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Karnena Shivani — Aspiring Data Analyst</title>
+<meta name="description" content="Portfolio of Karnena Shivani — M.Tech Data Science student turning data into trustworthy decisions." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f1e8; --fg:#1d1a17; --muted:#6b6259; --card:#fbf6ee; --border:#e6dccd;
+    --primary:#b04a2f; --gold:#d4a13a; --plum:#5c2a52; --teal:#2f8a8a;
+    --grad-warm:linear-gradient(135deg,#b04a2f,#d4a13a);
+    --grad-jewel:linear-gradient(135deg,#5c2a52,#b04a2f,#d4a13a);
+    --grad-soft:linear-gradient(180deg,#fbf1e3,#f7f1e8);
+    --shadow-elegant:0 20px 60px -20px rgba(92,42,82,.25);
+    --shadow-glow:0 10px 40px -10px rgba(212,161,58,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 20% 10%,rgba(176,74,47,.06),transparent 40%),radial-gradient(circle at 80% 60%,rgba(212,161,58,.06),transparent 40%);}
+  .display{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em;line-height:.95}
+  .italic{font-style:italic}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+  .text-grad-warm{background:var(--grad-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .text-grad-jewel{background:var(--grad-jewel);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .muted{color:var(--muted)}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(247,241,232,.75);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{font-family:'Fraunces',serif;font-size:18px;text-decoration:none;color:inherit}
+  .brand .italic{color:var(--primary)}
+  nav.links{display:flex;gap:32px;font-size:14px}
+  nav.links a{color:var(--muted);text-decoration:none;transition:.2s}
+  nav.links a:hover{color:var(--fg)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;border:1px solid var(--fg);color:var(--fg);transition:.2s}
+  .btn:hover{background:var(--fg);color:var(--bg)}
+  .btn-primary{background:var(--grad-warm);color:#fff;border:none;box-shadow:var(--shadow-elegant)}
+  .btn-primary:hover{box-shadow:var(--shadow-glow);background:var(--grad-warm);color:#fff}
+  @media(max-width:768px){nav.links,.nav-inner .btn{display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:96px 0 96px;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.25}
+  .blob-1{top:-80px;right:-80px;width:380px;height:380px;background:var(--grad-jewel)}
+  .blob-2{top:160px;left:-120px;width:320px;height:320px;background:var(--grad-warm);opacity:.2}
+  .accent-row{display:flex;align-items:center;gap:12px;margin-bottom:32px;position:relative}
+  .accent-row .line{height:1px;width:40px;background:var(--grad-warm)}
+  h1.hero-title{font-size:clamp(40px,7vw,84px);position:relative}
+  .hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end;margin-top:48px;position:relative}
+  .hero-grid p{font-size:18px;color:var(--muted);max-width:560px}
+  @media(max-width:768px){.hero-grid{grid-template-columns:1fr}}
+  .stats{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-elegant);position:relative}
+  .stat{background:var(--card);padding:28px}
+  .stat .num{font-family:'Fraunces',serif;font-size:32px;font-weight:600}
+  .stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-top:8px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  section{border-top:1px solid var(--border)}
+  .section-pad{padding:96px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:64px;gap:24px;flex-wrap:wrap}
+  h2.section-title{font-size:clamp(32px,5vw,52px)}
+
+  /* WORK */
+  .projects{border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .project{display:grid;grid-template-columns:60px 1.5fr 2fr 1fr;gap:24px;padding:36px 12px;border-bottom:1px solid var(--border);align-items:start;transition:.2s;border-radius:8px}
+  .project:last-child{border-bottom:none}
+  .project:hover{background:rgba(0,0,0,.02)}
+  .project .no{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;border-radius:50%}
+  .project h3{font-family:'Fraunces',serif;font-size:26px;font-weight:600}
+  .project .tag{font-size:11px;text-transform:uppercase;letter-spacing:.18em;margin-top:8px}
+  .project p{color:var(--muted)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11px;padding:5px 10px;border:1px solid var(--border);border-radius:999px;background:var(--card)}
+  @media(max-width:768px){.project{grid-template-columns:1fr}}
+
+  /* ABOUT */
+  .about{background:rgba(176,74,47,.04)}
+  .about-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px}
+  @media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+  .about-grid h2{font-size:clamp(28px,4.5vw,46px);line-height:1.1}
+  .about-text p{font-size:17px;color:var(--muted);margin-bottom:18px}
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--border);padding-top:28px;margin-top:28px}
+  @media(max-width:540px){.edu{grid-template-columns:1fr}}
+  .edu .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.18em;margin-bottom:6px}
+
+  /* SKILLS */
+  .skills-section{background:var(--grad-soft)}
+  .skills{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .skill{padding:12px 20px;border:1px solid;border-radius:999px;font-size:14px;background:rgba(251,246,238,.6);backdrop-filter:blur(6px);cursor:default;transition:.25s}
+  .skill:hover{transform:translateY(-2px);box-shadow:var(--shadow-elegant)}
+  .s1{border-color:var(--primary);color:var(--primary)}
+  .s2{border-color:var(--teal);color:var(--teal)}
+  .s3{border-color:var(--plum);color:var(--plum)}
+  .s4{border-color:var(--gold);color:#8a6a1f}
+
+  /* CONTACT */
+  .contact{position:relative;background:#1d1a17;color:#f7f1e8;overflow:hidden}
+  .contact .blob{opacity:.4}
+  .contact h2{font-size:clamp(36px,6vw,72px);max-width:900px;line-height:.98}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
+  @media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+  .ci{display:flex;gap:14px;border-top:1px solid rgba(247,241,232,.2);padding-top:20px;text-decoration:none;color:inherit}
+  .ci .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:rgba(247,241,232,.6);margin-bottom:4px}
+  .footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;margin-top:80px;padding-top:32px;border-top:1px solid rgba(247,241,232,.2);font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:rgba(247,241,232,.5)}
+  .socials{display:flex;gap:10px}
+  .social{width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,241,232,.3);display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;transition:.2s}
+  .social:hover{background:#f7f1e8;color:#1d1a17}
+  .icon{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">Karnena <span class="italic">Shivani</span></a>
+    <nav class="links">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <a href="mailto:ksr2011tl@gmail.com" class="btn">Get in touch ↗</a>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="container" style="position:relative">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <p class="accent-row eyebrow"><span class="line"></span> Aspiring Data Analyst — Visakhapatnam, India</p>
+    <h1 class="display hero-title">Turning <span class="italic text-grad-warm">data</span> into<br/>decisions worth <span class="italic text-grad-jewel">trusting</span>.</h1>
+    <div class="hero-grid">
+      <p>M.Tech in Data Science at GITAM. I build models, draw insights from messy data, and translate them into visual stories using Python, SQL and Tableau.</p>
+      <div style="display:flex;justify-content:flex-end"><a href="#work" class="btn btn-primary">View work ↗</a></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num text-grad-warm">04+</div><div class="lbl">Projects shipped</div></div>
+      <div class="stat"><div class="num" style="color:var(--plum)">2024</div><div class="lbl">B.Tech CSE — AI &amp; ML</div></div>
+      <div class="stat"><div class="num" style="color:var(--teal)">2027</div><div class="lbl">M.Tech Data Science</div></div>
+      <div class="stat"><div class="num" style="color:var(--gold)">08</div><div class="lbl">Core tools</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container section-pad">
+    <div class="section-head">
+      <div><p class="eyebrow" style="margin-bottom:12px">Selected Work</p><h2 class="display section-title">Projects &amp; Research</h2></div>
+      <span class="muted" style="font-size:14px">2022 — Present</span>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <div class="no"><span class="dot" style="background:var(--primary)"></span>01</div>
+        <div><h3>Resume Recommender</h3><p class="tag" style="color:var(--primary)">Smart India Hackathon</p></div>
+        <p>Built with a 6-member team — a resume recommender helping rural students find the right job fit through skill-matching.</p>
+        <div class="stack"><span class="chip">NLP</span><span class="chip">Python</span><span class="chip">Recommendation</span></div>
+      </article><article class="project">
+        <div class="no"><span class="dot" style="background:var(--teal)"></span>02</div>
+        <div><h3>Sentiment Analysis</h3><p class="tag" style="color:var(--teal)">Deep Learning</p></div>
+        <p>Comparative study of CNN-GRU and CNN-LSTM architectures evaluated across multiple parameters and benchmark datasets.</p>
+        <div class="stack"><span class="chip">CNN-GRU</span><span class="chip">CNN-LSTM</span><span class="chip">TensorFlow</span></div>
+      </article><article class="project">
+        <div class="no"><span class="dot" style="background:var(--plum)"></span>03</div>
+        <div><h3>Human Activity Recognition</h3><p class="tag" style="color:var(--plum)">Machine Learning</p></div>
+        <p>ANN-based system using a Random Forest classifier to predict human activity from motion sensor signals.</p>
+        <div class="stack"><span class="chip">ANN</span><span class="chip">Random Forest</span><span class="chip">Sensors</span></div>
+      </article><article class="project">
+        <div class="no"><span class="dot" style="background:var(--gold)"></span>04</div>
+        <div><h3>Misinformation Detection</h3><p class="tag" style="color:var(--gold)">Classification</p></div>
+        <p>Trained a model on a Kaggle dataset to classify news as fake or real with end-to-end preprocessing and evaluation.</p>
+        <div class="stack"><span class="chip">NLP</span><span class="chip">Scikit-learn</span><span class="chip">Kaggle</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container section-pad about-grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom:12px">About</p>
+      <h2 class="display">A curious mind, <span class="italic text-grad-jewel">learning out loud</span>.</h2>
+    </div>
+    <div class="about-text">
+      <p>I'm an aspiring data analyst with a foundation in Computer Science (AI &amp; ML) and a current focus on advanced machine learning, statistical modeling and big data tools through my M.Tech in Data Science.</p>
+      <p>I enjoy the quiet craft of cleaning messy data, asking better questions of it, and shaping the answers into visualisations that anyone in a room can understand.</p>
+      <div class="edu">
+        <div><p class="lbl">Education</p><p><strong>M.Tech, Data Science</strong></p><p class="muted" style="font-size:14px">GITAM, Visakhapatnam · 2025 — Present</p></div>
+        <div><p class="lbl">Previously</p><p><strong>B.Tech, CSE (AI &amp; ML)</strong></p><p class="muted" style="font-size:14px">ANITS, Visakhapatnam · 2020 — 2024</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+  <div class="container section-pad">
+    <p class="eyebrow" style="margin-bottom:12px">Toolkit</p>
+    <h2 class="display section-title">Areas of <span class="italic text-grad-warm">expertise</span></h2>
+    <div class="skills">
+      <span class="skill s1">Python</span><span class="skill s2">SQL</span><span class="skill s3">Excel</span><span class="skill s4">Tableau</span><span class="skill s1">Data Analysis</span><span class="skill s2">Machine Learning</span><span class="skill s3">Deep Learning</span><span class="skill s4">C</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="container section-pad" style="position:relative">
+    <p class="eyebrow" style="color:rgba(247,241,232,.6);margin-bottom:24px">Let's talk</p>
+    <h2 class="display">Have a role, a dataset, or an idea? <span class="italic text-grad-warm">Let's explore it.</span></h2>
+    <div class="contact-grid">
+      <a class="ci" href="mailto:ksr2011tl@gmail.com"><span>✉</span><div><div class="lbl">Email</div><div>ksr2011tl@gmail.com</div></div></a>
+      <div class="ci"><span>☏</span><div><div class="lbl">Phone</div><div>+91 93929 50211</div></div></div>
+      <div class="ci"><span>◎</span><div><div class="lbl">Based in</div><div>Visakhapatnam, India</div></div></div>
+    </div>
+    <div class="footer">
+      <p>© 2026 Karnena Shivani</p>
+      <div class="socials"><a class="social" href="#" aria-label="GitHub">GH</a><a class="social" href="#" aria-label="LinkedIn">in</a></div>
+    </div>
+  </div>
+</section>
+
+</body></html>
